@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Playlist de YouTube</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+h2 {
+  cursor: pointer;
+  margin: 10px 0;
+  color: #00ffcc;
+}
+
+.video-container {
+  display: none;
+  margin-bottom: 20px;
+}
+
+iframe {
+  max-width: 90%;
+  height: 315px;
+}
+</style>
+</head>
+<body>
+
+<h1>Mi Playlist de YouTube</h1>
+
+<div id="playlist"></div>
+
+<script>
+// Aquí pones los videos de la playlist manualmente o desde JSON
+const videos = [
+  {title: "Video 1", id: "1r8hvylHNJc"},
+  {title: "Video 2", id: "2ffKQwuYSos"},
+  {title: "Video 3", id: "oQFNVHApLlQ"},
+  {title: "Video 4", id: "quDlvNrWNmk"},
+  {title: "Video 5", id: "milqksdeLto"}
+];
+
+// Generar HTML dinámicamente
+const playlistDiv = document.getElementById("playlist");
+
+videos.forEach(v => {
+  // Crear título clicable
+  const h2 = document.createElement("h2");
+  h2.textContent = v.title;
+  h2.onclick = () => mostrarVideo(v.id);
+  playlistDiv.appendChild(h2);
+
+  // Crear contenedor de video
+  const div = document.createElement("div");
+  div.id = v.id;
+  div.className = "video-container";
+  div.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}" frameborder="0" allowfullscreen></iframe>`;
+  playlistDiv.appendChild(div);
+});
+
+// Función para mostrar un solo video
+function mostrarVideo(id) {
+  document.querySelectorAll(".video-container").forEach(v => v.style.display = "none");
+  document.getElementById(id).style.display = "block";
+  document.getElementById(id).scrollIntoView({behavior: "smooth"});
+}
+</script>
+
+</body>
+</html>
